@@ -1,0 +1,37 @@
+# Default line endings
+* text=auto eol=lf
+
+# VHDL source files
+*.vhd text eol=lf
+*.vhdl text eol=lf
+
+# QuestaSim scripts
+*.do text eol=lf
+*.tcl text eol=lf
+
+# Quartus project files
+*.qpf text eol=lf
+*.qsf text eol=lf
+*.qip text eol=lf
+*.sdc text eol=lf
+
+# Shell scripts
+*.sh text eol=lf
+
+# Windows scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Documentation
+*.md text eol=lf
+*.txt text eol=lf
+
+# Binary files
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.docx binary
+*.xlsx binary
+*.sof binary
+*.zip binary

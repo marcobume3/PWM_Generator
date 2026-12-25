@@ -1,0 +1,40 @@
+# Quartus generated files
+db/
+incremental_db/
+output_files/
+.qsys_edit/
+*.qws
+*.qdf
+
+# QuestaSim generated files
+work/
+*.wlf
+*.vcd
+transcript
+modelsim.ini
+vsim_stacktrace.vstf
+
+# Temporary files
+*.bak
+*.tmp
+*.log
+*~
+
+# Operating system files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editor settings
+.vscode/
+
+# Credentials and license files
+.env
+.env.*
+*.lic
+license.dat
+
+# Private teaching materials and backups
+private/
+reference/
+backup/
