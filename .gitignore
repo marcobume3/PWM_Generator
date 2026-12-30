@@ -38,3 +38,17 @@ license.dat
 private/
 reference/
 backup/
+
+
+# Quartus generated files
+4_quartus/db/
+4_quartus/incremental_db/
+4_quartus/output_files/
+4_quartus/*.qws
+4_quartus/*.bak
+
+# QuestaSim generated files
+3_questasim/work/
+3_questasim/modelsim.ini
+3_questasim/transcript
+3_questasim/*.wlf
