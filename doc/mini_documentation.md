@@ -661,3 +661,7 @@ Als weiterführende Arbeiten wären eine quantitative Hardwaremessung, eine deta
 ## 14. Quellen
 
 [1] Terasic, DE10-Lite User Manual, Kapitel 3.2–3.4, Tabellen 3-2 bis 3-6.
+
+## 15. Hilfsmitteldeklaration
+
+Zur Unterstützung der Bearbeitung und Dokumentation des Projekts, wurde CoPilot genutzt.
