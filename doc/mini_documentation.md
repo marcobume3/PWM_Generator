@@ -1,12 +1,12 @@
 # Konfigurierbarer PWM-Generator auf dem DE10-Lite
 
-**Mini-Dokumentation | Marco Baumann | FHNW | Advanced RTL Design | HS26**
+**Mini-Dokumentation | Marco Baumann | FHNW | HS26**
 
-Version 1.0 | Abgabeentwurf
+Version 1.1 | Abgabeentwurf
 
 ## 1. Einleitung
 
-Im Rahmen des Advanced-RTL-Auftrags wurde ein konfigurierbarer PWM-Generator auf dem DE10-Lite entwickelt. Ziel war die Durchführung des vollständigen FPGA-Designflows von der Spezifikation bis zur Hardwarevalidierung [1].
+Im Rahmen des Advanced-RTL-Auftrags wurde ein konfigurierbarer PWM-Generator auf dem DE10-Lite entwickelt. Ziel war die Durchführung des vollständigen FPGA-Designflows von der Spezifikation bis zur Hardwarevalidierung.
 
 Das Projekt verbindet einen überschaubaren Funktionsumfang mit Entwurfsfragen zu Zeitsteuerung, Synchronisierung, Parameterübernahme, Ressourcenbedarf und Konfigurierbarkeit. Besonderer Wert wurde auf eine einfache, modulare und nachvollziehbare RTL-Architektur gelegt.
 
@@ -37,7 +37,7 @@ Eine zusätzliche GPIO-Ausgabe und eine Frequenzmessung wurden als optionale Erw
 
 ## 4. Design Flow und Entwicklungsumgebung
 
-Der Entwurf folgt der SA/SD-Methode [2,3] und durchlief anschliessend sämtliche wesentlichen Schritte der FPGA-Entwicklung:
+Der Entwurf folgt der SA/SD-Methode und durchlief anschliessend sämtliche wesentlichen Schritte der FPGA-Entwicklung:
 
 1. Anforderungsdefinition
 2. Structured Analysis
@@ -65,7 +65,7 @@ Der Entwurf folgt der SA/SD-Methode [2,3] und durchlief anschliessend sämtliche
 | Programmierung | USB-Blaster über JTAG |
 | Versionsverwaltung | Git und GitHub |
 
-Das öffentliche Repository enthält die eigenen Projektdateien, jedoch keine Unterrichtsunterlagen:
+Das öffentliche Repository enthält alle Projektdateien:
 
 https://github.com/marcobume3/PWM_Generator
 
@@ -73,7 +73,7 @@ Der erfolgreich implementierte und erstmals auf Hardware validierte Projektstand
 
 ## 5. Structured Analysis
 
-Die vollständige Structured Analysis ist in *Ein potenziell unsicherer Link wurde entfernt.* dokumentiert. Sie enthält Requirements, Context Diagram (CD), Data Flow Diagram (DFD0), Data Dictionary (DD) und Process Specifications (PSpec).
+Die vollständige Structured Analysis ist in `structured_analysis.md` dokumentiert. Sie enthält Requirements, Context Diagram (CD), Data Flow Diagram (DFD0), Data Dictionary (DD) und Process Specifications (PSpec).
 
 Die Systemgrenze umfasst die FPGA-Logik. Die vier funktionalen Prozesse erfassen Einstellungen, verwalten Parameter, erzeugen PWM und zeigen das aktive Tastverhältnis an.
 
@@ -120,9 +120,9 @@ flowchart LR
 
 Das System verwendet eine einzige Clock-Domain mit 50 MHz und keine abgeleiteten Taktsignale.
 
-Der interne Reset ist active-high, KEY1 active-low. Die Reset-Aufbereitung erfolgt nach dem Prinzip Asynchronous Assertion, Synchronous Deassertion (AASD). Asynchrone Eingänge werden mittels Zwei-Flipflop-Synchronisierern aufbereitet [3].
+Der interne Reset ist active-high, KEY1 active-low. Die Reset-Aufbereitung erfolgt nach dem Prinzip Asynchronous Assertion, Synchronous Deassertion (AASD). Asynchrone Eingänge werden mittels Zwei-Flipflop-Synchronisierern aufbereitet.
 
-Die Schalter müssen vor der Übernahme stabil sein. Laut Herstellerhandbuch besitzen die Taster eine hardwareseitige Entprellung [5]. Auf eine zusätzliche digitale Entprellung wurde verzichtet. Bei den durchgeführten Hardwaretests wurde keine unerwartete Parameterübernahme beobachtet.
+Die Schalter müssen vor der Übernahme stabil sein. Laut Herstellerhandbuch besitzen die Taster eine hardwareseitige Entprellung [1]. Auf eine zusätzliche digitale Entprellung wurde verzichtet. Bei den durchgeführten Hardwaretests wurde keine unerwartete Parameterübernahme beobachtet.
 
 ### 6.3 PWM-Algorithmus und Variantenvergleich
 
@@ -130,7 +130,7 @@ Die klassische Architektur zählt alle Takte einer PWM-Periode und vergleicht de
 
 Die Anzahl Systemtakte pro Abschnitt beträgt:
 
-N_step = 50'000'000 / (100 × f_PWM)
+$N_{\mathrm{step}} = \frac{50\,000\,000}{100 \cdot f_{\mathrm{PWM}}}$
 
 | Frequenz | Periodendauer | Takte/Abschnitt | Takte/Periode |
 |---:|---:|---:|---:|
@@ -158,7 +158,7 @@ Ein absoluter Flächenvorteil gegenüber der klassischen Architektur wurde nicht
 
 Das Zielgerät ist der MAX 10 10M50DAF484C7G mit einem nominalen Systemtakt von 50 MHz.
 
-Die Pinbelegung wurde aus der FHNW-Board-Referenz abgeleitet und für die Siebensegmentanzeigen einschliesslich der Dezimalpunkte anhand des Herstellerhandbuchs überprüft [5].
+Die Pinbelegung wurde aus der FHNW-Board-Referenz abgeleitet und für die Siebensegmentanzeigen einschliesslich der Dezimalpunkte anhand des Herstellerhandbuchs überprüft [1].
 
 | Signal | FPGA-Pins je Bit aufsteigend |
 |---|---|
@@ -177,12 +177,6 @@ Für die Taster wird der I/O-Standard 3.3 V Schmitt Trigger verwendet. Die übri
 
 Die LEDs sind active-high, die Siebensegmentanzeigen active-low. Nicht verwendete LEDs, Anzeigen und Dezimalpunkte werden definiert ausgeschaltet.
 
-Weiterführende Entwurfsunterlagen:
-
-- *Ein potenziell unsicherer Link wurde entfernt.*
-- *Ein potenziell unsicherer Link wurde entfernt.*
-- *Ein potenziell unsicherer Link wurde entfernt.*
-- *Ein potenziell unsicherer Link wurde entfernt.*
 
 ## 7. RTL-Implementierung
 
@@ -190,7 +184,7 @@ Die RTL-Implementierung besteht aus sieben VHDL-Dateien im Verzeichnis `2_vhdl`.
 
 ### 7.1 Package und Datentypen
 
-*Ein potenziell unsicherer Link wurde entfernt.* definiert gemeinsame Konstanten und eingeschränkte Subtypes.
+`pwm_pkg` definiert gemeinsame Konstanten und eingeschränkte Subtypes.
 
 - t_duty: 0–100
 - t_freq_code: 0–3
@@ -203,7 +197,7 @@ Divisionen in Konstantenausdrücken benötigen keinen laufenden Hardware-Divider
 
 ### 7.2 Reset-Synchronisierung
 
-*Ein potenziell unsicherer Link wurde entfernt.* implementiert zwei Flipflops. reset_n = 0 setzt beide asynchron auf 1.
+`reset_sync` implementiert zwei Flipflops. reset_n = 0 setzt beide asynchron auf 1.
 
 Nach Freigabe des Resets wird pro steigender Taktflanke eine 0 durchgeschoben. rst fällt nach der zweiten Flanke. Dadurch wird eine synchrone Freigabe des internen Resets erreicht.
 
@@ -211,7 +205,7 @@ Das Reset-Verhalten wurde in der funktionalen Simulation und durch Betätigung v
 
 ### 7.3 Eingangskontrolle
 
-*Ein potenziell unsicherer Link wurde entfernt.* verwendet drei parallele Prozesse:
+`input_ctrl` verwendet drei parallele Prozesse:
 
 - p_sync synchronisiert zehn Eingangsbits über je zwei Flipflops.
 - p_valid wartet nach Reset auf gültige Synchronisiererstufen.
@@ -225,7 +219,7 @@ Die Stabilität der Schalter vor der Übernahme ist weiterhin Voraussetzung für
 
 ### 7.4 PWM-Kern
 
-*Ein potenziell unsicherer Link wurde entfernt.* bildet die Abschnittslänge aus c_step_ticks(freq_active).
+`pwm_core` bildet die Abschnittslänge aus c_step_ticks(freq_active).
 
 step_end erkennt tick_cnt = step_ticks − 1. period_end erkennt zusätzlich phase_cnt = 99.
 
@@ -241,7 +235,7 @@ Auch bei einem Tastverhältnis von 0 oder 100 % laufen die Periodenzähler weite
 
 ### 7.5 Anzeige
 
-*Ein potenziell unsicherer Link wurde entfernt.* ist rein kombinatorisch.
+`display_ctrl` ist rein kombinatorisch.
 
 Der Hunderter wird bei 100 gesetzt, die Zehnerstelle durch feste Vergleiche bestimmt. Die Einerstelle entspricht dem Rest minus zehnmal Zehnerstelle.
 
@@ -255,7 +249,7 @@ Alle 101 möglichen Anzeigewerte wurden mit einer selbstprüfenden Testbench üb
 
 ### 7.6 Funktionales Top-Level
 
-*Ein potenziell unsicherer Link wurde entfernt.* nutzt Component Declarations, interne Signale und benannte Port Maps. Es enthält keinen eigenen Prozess.
+`pwm_top` nutzt Component Declarations, interne Signale und benannte Port Maps. Es enthält keinen eigenen Prozess.
 
 Die Instanzen i_reset_sync, i_input_ctrl, i_pwm_core und i_display_ctrl entsprechen dem SD-DFD0.
 
@@ -265,7 +259,7 @@ Die internen Verbindungen sind rst, duty_req, freq_req, apply_req und duty_activ
 
 ### 7.7 Board-spezifisches Top-Level
 
-*Ein potenziell unsicherer Link wurde entfernt.* verbindet das funktionale Gesamtsystem mit den physischen Schnittstellen des DE10-Lite.
+`de10_lite_top` verbindet das funktionale Gesamtsystem mit den physischen Schnittstellen des DE10-Lite.
 
 Es übernimmt folgende Aufgaben:
 
@@ -323,7 +317,7 @@ Eine vollständige kombinatorische Abdeckung sämtlicher PWM-Testparameter sowie
 
 ### 8.3 Automatisierung
 
-Die Testbenches und Simulationsskripte befinden sich im Ordner *Ein potenziell unsicherer Link wurde entfernt.*.
+Die Testbenches und Simulationsskripte befinden sich im Ordner `3_qustasim`.
 
 | Skript | Funktion |
 |---|---|
@@ -355,13 +349,6 @@ Die FPGA-Realisierung erfolgte mit Quartus Prime Standard Edition 22.1std.0, Bui
 | Timing Constraint | 20 ns |
 | Physische I/O-Pins | 71 |
 
-Projektdateien:
-
-- *Ein potenziell unsicherer Link wurde entfernt.*
-- *Ein potenziell unsicherer Link wurde entfernt.*
-- *Ein potenziell unsicherer Link wurde entfernt.*
-- *Ein potenziell unsicherer Link wurde entfernt.*
-
 ### 9.2 Herausforderungen bei der Implementierung
 
 Die erste vollständige Kompilierung scheiterte beim Fitter aufgrund einer inkompatiblen Slew-Rate-Einstellung.
@@ -384,9 +371,6 @@ Die Warnungen betreffen überwiegend bewusst konstante Ausgänge, den unbenutzte
 
 Die vollständige Kompilierung wurde erfolgreich abgeschlossen.
 
-*Ein potenziell unsicherer Link wurde entfernt.*
-
-*Abbildung 1: Tatsächliche Ressourcen- und Implementierungsergebnisse nach Place & Route.*
 
 ### 9.4 Timing-Analyse
 
@@ -404,9 +388,6 @@ Alle ausgewiesenen Slack-Werte sind positiv. Die analysierten Pfade erfüllen da
 
 Die maximale Taktfrequenz im Slow-85-°C-Modell beträgt gemäss Fmax Summary 134.9 MHz.
 
-*Ein potenziell unsicherer Link wurde entfernt.*
-
-*Abbildung 2: Maximale ausgewiesene Taktfrequenz im Slow-1200-mV-85-°C-Modell.*
 
 ### 9.5 Timing-Abdeckung
 
@@ -423,9 +404,6 @@ Die externen Schalter und Taster sind asynchron zum Systemtakt. Die LEDs und Sie
 
 Die nicht vollständig spezifizierten externen Timing-Pfade sind deshalb grundsätzlich plausibel. Eine vollständige Timing-Abdeckung wurde jedoch nicht nachgewiesen. Auf pauschale False-Path-Ausnahmen wurde verzichtet.
 
-*Ein potenziell unsicherer Link wurde entfernt.*
-
-*Abbildung 3: Übersicht der nicht vollständig spezifizierten Timing-Pfade.*
 
 ### 9.6 Metastabilität und elektrische Randbedingungen
 
@@ -439,7 +417,7 @@ Die Fitter-Warnung 169177 verweist auf die elektrischen Anforderungen für MAX-1
 
 Der Assembler erzeugte erfolgreich die FPGA-Konfigurationsdatei:
 
-*Ein potenziell unsicherer Link wurde entfernt.*
+`de10_lite_top.sof`
 
 Die Datei besitzt eine Grösse von 3'216'573 Bytes und wurde zusammen mit den Quartus-Ergebnisberichten versioniert.
 
@@ -531,7 +509,7 @@ Die zusätzliche Latenz wird bewusst akzeptiert, um laufende PWM-Perioden nicht 
 | Periodensynchrone Übernahme | Definierte PWM-Perioden | Frequenzabhängige Latenz |
 | Verzicht auf Pipelining | Einfache Architektur | Potenziell geringere Fmax |
 
-Die Architektur stellt einen zweckmässigen Kompromiss zwischen Ressourcenbedarf, Timing, Durchsatz und Latenz dar [4].
+Die Architektur stellt einen zweckmässigen Kompromiss zwischen Ressourcenbedarf, Timing, Durchsatz und Latenz dar.
 
 Da sowohl der Ressourcenbedarf als auch die Timing-Ergebnisse für die Aufgabenstellung ausreichend sind, wurde auf zusätzliche RTL-Optimierungen verzichtet.
 
@@ -545,9 +523,6 @@ Unter Fedora musste zunächst eine udev-Regel für den USB-Blaster eingerichtet 
 
 Die FPGA-Programmierung wurde erfolgreich durchgeführt.
 
-*Ein potenziell unsicherer Link wurde entfernt.*
-
-*Abbildung 4: Programmierung des DE10-Lite mit der erzeugten SOF-Datei.*
 
 ### 11.2 Systematische Hardwaretests
 
@@ -685,38 +660,4 @@ Als weiterführende Arbeiten wären eine quantitative Hardwaremessung, eine deta
 
 ## 14. Quellen
 
-[1] FHNW, Advanced RTL Design, Auftrag dst, HS26.
-
-[2] FHNW, AdvRTL1, System Design Methode, Folien 27–34, 41–45, 51–63.
-
-[3] FHNW, AdvRTL2, Clock Domain Crossings und Reset.
-
-[4] FHNW, AdvRTL4, ATTL-Optimierung.
-
-[5] Terasic, DE10-Lite User Manual, Kapitel 3.2–3.4, Tabellen 3-2 bis 3-6.
-
-[6] Eigene SA-/SD-Projektdateien und RTL-Quellcode.
-
-[7] Eigene QuestaSim-Testbenches und Simulationsresultate.
-
-[8] Eigene Quartus-Synthese-, Fitter- und Timing-Berichte vom 30.12.2026, gespeichert im Verzeichnis 5_results.
-
-[9] Eigene Hardwarevalidierung, Testprotokoll HW-01 bis HW-15.
-
-## Abgabe-Checkliste
-
-- [ ] Strukturierte Analyse als PDF exportieren.
-- [ ] Mini-Dokumentation V1.0 als PDF exportieren.
-- [x] VHDL-Quellcode erstellt und versioniert.
-- [x] Funktionale Verifikation durchgeführt.
-- [x] Synthese und Place & Route durchgeführt.
-- [x] Timing-Analyse durchgeführt und Einschränkungen dokumentiert.
-- [x] FPGA-Konfigurationsdatei SOF erzeugt.
-- [x] Hardwarevalidierung durchgeführt.
-- [x] ATTL-Analyse erstellt.
-- [x] Quartus-Resultate und Screenshots gesichert.
-- [ ] Finalen Quellcode-ZIP beziehungsweise Abgabelink bereitstellen.
-- [ ] Finale Konsistenz- und Vollständigkeitsprüfung.
-- [ ] Abgabe einreichen.
-
-**Abgabetermin: 03.01.2027, 12:00 Uhr.**
+[1] Terasic, DE10-Lite User Manual, Kapitel 3.2–3.4, Tabellen 3-2 bis 3-6.
